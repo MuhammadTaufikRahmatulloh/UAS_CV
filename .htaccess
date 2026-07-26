@@ -1,0 +1,12 @@
+RewriteEngine On
+RewriteBase /project_cv/
+
+# Jika path yang diminta adalah file atau folder yang benar-benar ada
+# (misal: /Admin, /login.php, /assets, dst), biarkan Apache menanganinya langsung.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Selain itu, anggap path sebagai username dan arahkan ke show_cv.php
+# Contoh: /project_cv/cecep_suwanda  ->  show_cv.php?username=cecep_suwanda
+RewriteRule ^([a-zA-Z0-9_-]+)/?$ show_cv.php?username=$1 [L,QSA]
